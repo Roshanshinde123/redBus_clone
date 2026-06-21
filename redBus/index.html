@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Booking</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.js"></script>
+</head>
+<body>
+
+<header class="main-header">
+
+    <div class="container">
+
+        <div class="header-wrapper">
+
+            <!-- Left Menu -->
+            <div class="left-menu">
+
+                <a href="index.html" class="menu-card active-tab text-decoration-none">
+                    <i class="bi bi-bus-front fs-2"></i>
+                    <span>Bus tickets</span>
+                </a>
+
+                <a href="train.html" class="menu-card text-decoration-none">
+                    <i class="bi bi-train-front"></i>
+                    <span>Train tickets</span>
+                </a>
+
+                <a href="hotel.html" class="menu-card text-decoration-none">
+                    <i class="bi bi-building fs-2"></i>
+                    <span>Hotels</span>
+                </a>
+
+            </div>
+
+            <!-- Right Menu -->
+            <div class="right-menu">
+
+                <a href="bookings.html"
+                class="right-item text-decoration-none">
+
+                    <i class="bi bi-list-ul"></i>
+                    <span>Bookings</span>
+
+                </a>
+
+               <a href="help.html"
+                class="right-item text-decoration-none">
+
+                    <i class="bi bi-question-circle"></i>
+                    <span>Help</span>
+
+                </a>
+
+                <div class="account-dropdown">
+
+    <div class="right-item">
+
+        <i class="bi bi-person-circle"></i>
+
+        <span>Account</span>
+
+    </div>
+
+    <div class="dropdown-menu-custom">
+
+        <a href="profile.html">
+
+            <i class="bi bi-person"></i>
+
+            Your Profile
+
+        </a>
+
+        <a href="bookings.html">
+
+            <i class="bi bi-ticket"></i>
+
+            My Bookings
+
+        </a>
+
+        <a href="index.html">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+<section class="hero">
+
+    <div class="overlay">
+
+        <div class="container">
+
+            <h1 class="hero-title">
+                India's No. 1 online <br>
+                bus ticket booking site
+            </h1>
+
+            <div class="search-box">
+
+                <div class="search-row">
+
+                    <div class="field">
+                        <i class="bi bi-bus-front"></i>
+                        <input type="text" id="from" placeholder="From">
+                    </div>
+
+                    <div class="field">
+                        <i class="bi bi-bus-front"></i>
+                        <input type="text" id="to" placeholder="To">
+                    </div>
+
+                    <div class="field date-field">
+                        <i class="bi bi-calendar-event"></i>
+                        <input type="date" id="journeyDate">
+                    </div>
+
+                    <div class="women-box">
+
+                        <div>
+                            <h6>Booking for women</h6>
+                            <small>Know more</small>
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" id="womenOnly">
+                            <span class="slider"></span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="quick-buttons">
+
+                    <button id="todayBtn">Today</button>
+
+                    <button id="tomorrowBtn">
+                        Tomorrow
+                    </button>
+
+                </div>
+
+                <button class="search-btn" id="searchBus">
+                    <i class="bi bi-search"></i>
+                    Search buses
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="offers-section py-5">
+
+<div class="container">
+
+<h2 class="mb-4">
+Offers For You
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="offer-card">
+<h4>SUPER50</h4>
+<p>Get ₹50 Off on Bus Tickets</p>
+<button class="btn btn-danger">
+Copy Code
+</button>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="offer-card">
+<h4>NEWUSER100</h4>
+<p>Get ₹100 Off First Booking</p>
+<button class="btn btn-danger">
+Copy Code
+</button>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="offer-card">
+<h4>FESTIVE200</h4>
+<p>Save ₹200 This Weekend</p>
+<button class="btn btn-danger">
+Copy Code
+</button>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="routes-section py-5">
+
+<div class="container">
+
+<h2>Popular Bus Routes</h2>
+
+<div class="row mt-4">
+
+<div class="col-md-3">
+<div class="route-card">
+Mumbai → Pune
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="route-card">
+Nashik → Mumbai
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="route-card">
+Pune → Nagpur
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="route-card">
+Aurangabad → Pune
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="govt-section py-5">
+
+<div class="container">
+
+<h2>Government Buses</h2>
+
+<div class="row mt-4">
+
+<div class="col-md-4">
+
+<div class="bus-card">
+
+<h4>MSRTC Shivshahi</h4>
+
+<p>
+Premium Maharashtra Government Bus Service
+</p>
+
+<button class="btn btn-danger">
+View Buses
+</button>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="bus-card">
+
+<h4>KSRTC Airavat</h4>
+
+<p>
+Luxury Karnataka Government Service
+</p>
+
+<button class="btn btn-danger">
+View Buses
+</button>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="bus-card">
+
+<h4>GSRTC Volvo</h4>
+
+<p>
+Fast Gujarat Bus Network
+</p>
+
+<button class="btn btn-danger">
+View Buses
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="why-section py-5">
+
+<div class="container text-center">
+
+<h2>
+Why Book With Us?
+</h2>
+
+<div class="row mt-5">
+
+<div class="col-md-3">
+<h1>100+</h1>
+<p>Operators</p>
+</div>
+
+<div class="col-md-3">
+<h1>50K+</h1>
+<p>Happy Customers</p>
+</div>
+
+<div class="col-md-3">
+<h1>500+</h1>
+<p>Routes</p>
+</div>
+
+<div class="col-md-3">
+<h1>24x7</h1>
+<p>Support</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="app-section">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-md-6">
+
+<h2>
+Download Our App
+</h2>
+
+<p>
+Book bus tickets instantly from mobile.
+</p>
+
+<button class="btn btn-danger btn-lg"
+onclick="window.open('https://play.google.com/store/apps/details?id=in.redbus.android')">
+    Google Play
+</button>
+
+<button class="btn btn-dark btn-lg"
+onclick="window.open('https://apps.apple.com/in/app/redbus-bus-train-booking-app/id733712604')">
+    App Store
+</button>
+</div>
+
+<div class="col-md-6 text-center">
+
+<img
+src="img/app-mockup.jpeg"
+class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="operators-section py-5">
+
+<div class="container">
+
+<h2>
+Top Bus Operators
+</h2>
+
+<div class="operators-grid">
+
+<span>Shivneri</span>
+<span>VRL</span>
+<span>SRS</span>
+<span>Orange Travels</span>
+<span>IntrCity</span>
+<span>Neeta Travels</span>
+
+</div>
+
+</div>
+
+</section>
+<footer class="footer">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4">
+<h4>About Us</h4>
+<p>India's leading bus booking platform.</p>
+</div>
+
+<div class="col-md-4">
+<h4>Quick Links</h4>
+<p>Bus Tickets</p>
+<p>Train Tickets</p>
+<p>Hotels</p>
+</div>
+
+<div class="col-md-4">
+<h4>Contact</h4>
+<p>support@redbusclone.com</p>
+</div>
+
+</div>
+
+</div>
+
+</footer>
+<div class="help-bot">
+
+    <a href="https://www.redbus.in/info/redcare"
+       target="_blank">
+
+        <dotlottie-player
+            src="https://lottie.host/2a78204d-b6aa-4ef7-8abb-5a392e4c5737/YCfy5tACs6.lottie"
+            background="transparent"
+            speed="1"
+            style="width: 80px; height: 80px;"
+            loop
+            autoplay>
+        </dotlottie-player>
+
+    </a>
+
+</div>
+<script src="script.js"></script>
+
+
+</body>
+</html>
