@@ -1,0 +1,150 @@
+.hotel-hero {
+  background: linear-gradient(rgba(31, 34, 50, 0.6), rgba(31, 34, 50, 0.6)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hotel-search-card {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 10px 45px rgba(0, 0, 0, 0.12);
+  padding: 30px;
+  margin-top: -50px;
+  position: relative;
+  z-index: 10;
+}
+
+.hotel-input-group {
+  position: relative;
+  border-bottom: 2px solid var(--light-gray);
+  cursor: pointer;
+}
+
+.hotel-input-group i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.hotel-input-group input {
+  border: none;
+  padding: 15px 10px 15px 45px;
+  font-weight: 500;
+  width: 100%;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hotel-input-group input:focus {
+  border-bottom: 2px solid var(--primary);
+}
+
+.guest-selector-popup {
+  display: none;
+  position: absolute;
+  top: 105%;
+  left: 0;
+  width: 100%;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  padding: 20px;
+  z-index: 100;
+  border: 1px solid var(--light-gray);
+}
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.counter-controls button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.count-value {
+  font-weight: 600;
+  min-width: 15px;
+  text-align: center;
+}
+
+.btn-hotel {
+  background-color: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  transition: all 0.3s;
+}
+
+.btn-hotel:hover {
+  background-color: var(--primary-hover);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.deal-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  z-index: 5;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--white);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  color: var(--gray);
+  transition: all 0.3s;
+  z-index: 5;
+}
+
+.wishlist-btn.active {
+  color: var(--primary);
+  background-color: var(--white);
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.1);
+}
+
+.hotel-card {
+  position: relative;
+}
+
+.hotel-offer-card {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--primary);
+}

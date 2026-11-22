@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>redBus - Online Bus Ticket Booking, Book Bus Tickets</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero-section {
+      background: linear-gradient(rgba(31, 34, 50, 0.6), rgba(31, 34, 50, 0.6)), url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      height: 550px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .search-container {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      padding: 30px;
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+    }
+    .search-input-group {
+      position: relative;
+      border-bottom: 2px solid var(--light-gray);
+      margin-bottom: 20px;
+    }
+    .search-input-group i {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 20px;
+    }
+    .search-input-group input {
+      border: none;
+      padding: 15px 10px 15px 45px;
+      font-weight: 500;
+      width: 100%;
+      outline: none;
+    }
+    .search-input-group input:focus {
+      border-bottom: 2px solid var(--primary);
+    }
+    .swap-btn {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--white);
+      border: 1px solid var(--light-gray);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    .swap-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .date-shortcut {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background-color: var(--light-gray);
+      border: none;
+      margin-right: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .date-shortcut.active, .date-shortcut:hover {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+    .offer-card {
+      background: linear-gradient(135deg, #f857a6, #ff5858);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+      min-width: 300px;
+      margin: 10px;
+    }
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 150px;
+      height: 150px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+    }
+    .offer-card.offer-blue {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+    }
+    .offer-card.offer-green {
+      background: linear-gradient(135deg, #11998e, #38ef7d);
+    }
+    .promo-code {
+      border: 1px dashed var(--white);
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 15px;
+      border-radius: 4px;
+      font-weight: 700;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .route-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .route-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      border-left: 5px solid var(--primary);
+    }
+    .gov-partner-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+    }
+    .gov-partner-card:hover {
+      transform: translateY(-5px);
+    }
+    .gov-partner-logo {
+      width: 60px;
+      height: 60px;
+      background-color: var(--light-gray);
+      border-radius: 50%;
+      margin: 0 auto 15px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .app-preview-container {
+      background: linear-gradient(rgba(31, 34, 50, 0.95), rgba(31, 34, 50, 0.95)), url('https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=800&q=80') no-repeat center center/cover;
+      color: var(--white);
+      border-radius: 24px;
+      padding: 50px;
+      margin-top: 80px;
+    }
+    .phone-mockup {
+      width: 250px;
+      height: 500px;
+      border: 12px solid #2e2e42;
+      border-radius: 36px;
+      overflow: hidden;
+      position: relative;
+      background-color: #000;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+      margin: 0 auto;
+    }
+    .phone-screen {
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary) 0%, #1f2232 100%);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--white);
+    }
+    .carousel-container {
+      overflow-x: auto;
+      display: flex;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .carousel-container::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <svg width="40" height="40" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="25" r="23" fill="#d84e55"/>
+          <path d="M15 32V18H23C27.5 18 30 20.5 30 24.5C30 28.5 27.5 31 23 31H18V32H15ZM18 28H23C25.5 28 27 27 27 24.5C27 22 25.5 21 23 21H18V28Z" fill="white"/>
+          <path d="M30 32L35 25L33 23L28 32H30Z" fill="white"/>
+        </svg>
+        <span class="ms-2 fw-bold text-dark fs-4">red<span style="color: var(--primary);">bus</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="bi bi-bus-front me-1"></i> Bus Tickets</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="train.html"><i class="bi bi-train-front me-1"></i> Train Tickets</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="hotel.html"><i class="bi bi-building me-1"></i> Hotels</a>
+          </li>
+        </ul>
+        <div class="header-right-menu">
+          <a href="#" class="nav-link px-2 text-dark"><i class="bi bi-question-circle me-1"></i> Help</a>
+          <a href="bookings.html" class="nav-link px-2 text-dark"><i class="bi bi-clipboard-check me-1"></i> Bookings</a>
+          <div class="dropdown">
+            <a href="#" class="nav-link dropdown-toggle" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle me-1"></i> Account
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end account-dropdown-menu" aria-labelledby="accountDropdown">
+              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#profileModal"><i class="bi bi-person me-2"></i> My Profile</a></li>
+              <li><a class="dropdown-item" href="bookings.html"><i class="bi bi-journal-text me-2"></i> My Bookings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container text-center text-white">
+      <h1 class="display-4 fw-bold mb-3">India's No. 1 Online Bus Ticket Booking Site</h1>
+      <p class="lead">Compare and book bus tickets with absolute ease and safety</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-11">
+        <div class="search-container">
+          <form id="busSearchForm" action="buses.html" method="GET">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-3">
+                <div class="search-input-group">
+                  <i class="bi bi-geo-alt"></i>
+                  <input type="text" id="fromCity" name="from" placeholder="From City" required autocomplete="off">
+                  <div class="swap-btn" id="swapCities">
+                    <i class="bi bi-arrow-left-right"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="search-input-group">
+                  <i class="bi bi-geo-fill"></i>
+                  <input type="text" id="toCity" name="to" placeholder="To City" required autocomplete="off">
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="search-input-group">
+                  <i class="bi bi-calendar3"></i>
+                  <input type="date" id="journeyDate" name="date" required>
+                </div>
+                <div class="d-flex mt-1">
+                  <button type="button" class="date-shortcut" id="todayBtn">Today</button>
+                  <button type="button" class="date-shortcut" id="tomorrowBtn">Tomorrow</button>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="d-flex flex-column mb-3">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="womenBooking" name="women">
+                    <label class="form-check-label fw-bold text-secondary fs-7" for="womenBooking">Women Booking Toggle</label>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary-red w-100 py-3">Search Buses</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="container my-5 py-4">
+    <h2 class="fw-bold mb-4">Trending Offers</h2>
+    <div class="position-relative">
+      <div class="carousel-container" id="offersCarousel">
+        <div class="offer-card">
+          <h5>Save up to Rs 250 on Bus Tickets</h5>
+          <p class="small mb-3">Use code FIRST for your first booking</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="promo-code">FIRST</span>
+            <button class="btn btn-light btn-sm copy-coupon" data-code="FIRST">Copy</button>
+          </div>
+        </div>
+        <div class="offer-card offer-blue">
+          <h5>MSRTC Booking discount</h5>
+          <p class="small mb-3">Flat 10% off on Maharashtra State Buses</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="promo-code">MSRTC10</span>
+            <button class="btn btn-light btn-sm copy-coupon" data-code="MSRTC10">Copy</button>
+          </div>
+        </div>
+        <div class="offer-card offer-green">
+          <h5>Instant Cashback on UPI</h5>
+          <p class="small mb-3">Get up to Rs 150 cashback via GPay/PhonePe</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="promo-code">REDUPICB</span>
+            <button class="btn btn-light btn-sm copy-coupon" data-code="REDUPICB">Copy</button>
+          </div>
+        </div>
+        <div class="offer-card">
+          <h5>Weekend Getaways Offer</h5>
+          <p class="small mb-3">Flat Rs 200 off on routes over 300 kms</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="promo-code">WEEKEND200</span>
+            <button class="btn btn-light btn-sm copy-coupon" data-code="WEEKEND200">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container my-5">
+    <h2 class="fw-bold mb-4">Popular Routes</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="route-card" data-from="Mumbai" data-to="Pune">
+          <div>
+            <h5 class="fw-bold mb-1">Mumbai &rarr; Pune</h5>
+            <span class="text-secondary small">Avg duration: 3.5 hrs</span>
+          </div>
+          <i class="bi bi-chevron-right text-danger fs-5"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="route-card" data-from="Pune" data-to="Nashik">
+          <div>
+            <h5 class="fw-bold mb-1">Pune &rarr; Nashik</h5>
+            <span class="text-secondary small">Avg duration: 5 hrs</span>
+          </div>
+          <i class="bi bi-chevron-right text-danger fs-5"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="route-card" data-from="Nashik" data-to="Mumbai">
+          <div>
+            <h5 class="fw-bold mb-1">Nashik &rarr; Mumbai</h5>
+            <span class="text-secondary small">Avg duration: 4.5 hrs</span>
+          </div>
+          <i class="bi bi-chevron-right text-danger fs-5"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="route-card" data-from="Pune" data-to="Nagpur">
+          <div>
+            <h5 class="fw-bold mb-1">Pune &rarr; Nagpur</h5>
+            <span class="text-secondary small">Avg duration: 12 hrs</span>
+          </div>
+          <i class="bi bi-chevron-right text-danger fs-5"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="route-card" data-from="Pune" data-to="Aurangabad">
+          <div>
+            <h5 class="fw-bold mb-1">Pune &rarr; Aurangabad</h5>
+            <span class="text-secondary small">Avg duration: 5.5 hrs</span>
+          </div>
+          <i class="bi bi-chevron-right text-danger fs-5"></i>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="route-card" data-from="Nagpur" data-to="Mumbai">
+          <div>
+            <h5 class="fw-bold mb-1">Nagpur &rarr; Mumbai</h5>
+            <span class="text-secondary small">Avg duration: 14 hrs</span>
+          </div>
+          <i class="bi bi-chevron-right text-danger fs-5"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container my-5 py-4">
+    <h2 class="fw-bold mb-4">Government Bus Partners</h2>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="gov-partner-card">
+          <div class="gov-partner-logo">MS</div>
+          <h6 class="fw-bold mb-0">MSRTC</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="gov-partner-card">
+          <div class="gov-partner-logo">SH</div>
+          <h6 class="fw-bold mb-0">Shivshahi</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="gov-partner-card">
+          <div class="gov-partner-logo">SN</div>
+          <h6 class="fw-bold mb-0">Shivneri</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="gov-partner-card">
+          <div class="gov-partner-logo">KS</div>
+          <h6 class="fw-bold mb-0">KSRTC</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="gov-partner-card">
+          <div class="gov-partner-logo">GS</div>
+          <h6 class="fw-bold mb-0">GSRTC</h6>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="gov-partner-card">
+          <div class="gov-partner-logo">AP</div>
+          <h6 class="fw-bold mb-0">APSRTC</h6>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container my-5">
+    <div class="app-preview-container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+          <h2 class="display-6 fw-bold mb-3">Book on the go with redBus App</h2>
+          <p class="lead text-white-50 mb-4">Get special app-only discounts, track your bus in real-time, and get round-the-clock support directly on your mobile device.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn btn-light btn-lg px-4 py-3 d-flex align-items-center">
+              <i class="bi bi-play-fill fs-3 me-2 text-danger"></i>
+              <div class="text-start">
+                <small class="d-block text-secondary" style="font-size: 10px;">GET IT ON</small>
+                <span class="fw-bold">Google Play</span>
+              </div>
+            </button>
+            <button class="btn btn-light btn-lg px-4 py-3 d-flex align-items-center">
+              <i class="bi bi-apple fs-3 me-2 text-dark"></i>
+              <div class="text-start">
+                <small class="d-block text-secondary" style="font-size: 10px;">Download on the</small>
+                <span class="fw-bold">App Store</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="phone-mockup">
+            <div class="phone-screen">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold small">9:41</span>
+                <div>
+                  <i class="bi bi-wifi small"></i>
+                  <i class="bi bi-battery-full ms-1 small"></i>
+                </div>
+              </div>
+              <div class="text-center my-auto">
+                <svg width="60" height="60" viewBox="0 0 50 50" fill="none" class="mb-3">
+                  <circle cx="25" cy="25" r="23" fill="white"/>
+                  <path d="M15 32V18H23C27.5 18 30 20.5 30 24.5C30 28.5 27.5 31 23 31H18V32H15ZM18 28H23C25.5 28 27 27 27 24.5C27 22 25.5 21 23 21H18V28Z" fill="#d84e55"/>
+                  <path d="M30 32L35 25L33 23L28 32H30Z" fill="#d84e55"/>
+                </svg>
+                <h4 class="fw-bold">redbus</h4>
+                <p class="small text-white-50">Safe, Quick & Easy Bookings</p>
+                <div class="spinner-border text-light spinner-border-sm mt-3" role="status"></div>
+              </div>
+              <div class="w-100 bg-white-10 rounded-pill py-2 text-center small">
+                Connecting Journeys...
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h5 class="fw-bold">About redBus</h5>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Mobile App</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Bus Search</a></li>
+            <li><a href="train.html">Train Booking</a></li>
+            <li><a href="hotel.html">Hotel Search</a></li>
+            <li><a href="bookings.html">My Bookings</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold">Info</h5>
+          <ul class="footer-links">
+            <li><a href="#">T&C</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold">Contact & Social</h5>
+          <p class="small text-white-50">Email: support@redbus.in</p>
+          <p class="small text-white-50">Phone: 1800 120 4455</p>
+          <div class="social-icons mt-3">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter-x"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 RedBus clone. Crafted for visual excellence. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-custom">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">My Profile</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center p-4">
+          <i class="bi bi-person-circle text-danger display-1 mb-3"></i>
+          <h4 class="fw-bold" id="profileName">Guest User</h4>
+          <p class="text-secondary mb-3" id="profileEmail">guest@redbus.in</p>
+          <div class="bg-light p-3 rounded-3 text-start">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-secondary">Phone</span>
+              <span class="fw-bold" id="profilePhone">Not Available</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-secondary">Account Status</span>
+              <span class="badge bg-success">Verified</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
